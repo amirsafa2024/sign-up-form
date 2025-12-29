@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign up Form</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Create Account</h2>
+    <form id="signupForm" novalidate>
+
+      <div class="form-group">
+        <input type="text" id="fullname" required />
+        <label for="fullname">Full Name</label>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="username" required minlength="3" />
+        <label for="username">Username</label>
+        <div class="feedback" id="usernameFeedback">Checking availability...</div>
+      </div>
+
+      <div class="form-group">
+        <input type="email" id="email" required />
+        <label for="email">Email Address</label>
+        <div class="feedback" id="emailFeedback">Checking availability...</div>
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="password" required minlength="8" />
+        <label for="password">Password</label>
+        <div class="password-strength"><div class="strength-bar"></div></div>
+        <div class="strength-text">Enter password</div>
+      </div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <script src="./index.js"></script>
+</body>
+</html>

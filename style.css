@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, hsl(240, 60%, 60%) 0%, hsl(260, 60%, 50%) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Animated background orbs */
+    body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="g"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.15"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="180" r="420" fill="url(%23g)"/><circle cx="820" cy="280" r="520" fill="url(%23g)"/><circle cx="600" cy="820" r="380" fill="url(%23g)"/></svg>') center/cover no-repeat;
+      pointer-events: none;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(1deg); }
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      padding: 50px 40px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    /* Shine effect */
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -100%; left: -100%;
+      width: 300%; height: 300%;
+      background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%);
+      transform: translateX(-100%);
+      pointer-events: none;
+      animation: shine 10s infinite;
+    }
+
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(30deg); }
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 38px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #e8e8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 44px;
+      letter-spacing: -0.5px;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    input {
+      width: 100%;
+      padding: 18px 20px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.8px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      color: white;
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    input::placeholder { color: transparent; }
+
+    input:focus {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.18);
+      transform: translateY(-3px);
+    }
+
+    label {
+      position: absolute;
+      left: 20px;
+      top: 18px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.75);
+      pointer-events: none;
+      transition: all 0.32s ease;
+      font-weight: 500;
+    }
+
+    input:focus ~ label,
+    input:valid ~ label {
+      top: -12px;
+      left: 16px;
+      font-size: 13px;
+      background: linear-gradient(180deg, transparent 48%, hsl(240, 60%, 60%) 52%);
+      padding: 0 10px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Feedback messages */
+    .feedback {
+      position: absolute;
+      left: 20px;
+      bottom: -26px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s ease;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .feedback.show {
+      opacity: 1;
+      transform: translateY(0);
+      bottom: -26px;
+    }
+
+    .feedback.success { color: #4dff88; }
+    .feedback.error   { color: #FF2800; }
+    .feedback.checking { color: #ffd60a; }
+
+    /* Password strength */
+    .password-strength {
+      height: 5px;
+      border-radius: 3px;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.22);
+      overflow: hidden;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s ease, background 0.4s;
+      border-radius: 3px;
+    }
+
+    .strength-text {
+      font-size: 13px;
+      margin-top: 8px;
+      text-align: right;
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+    }
+
+    button {
+      width: 100%;
+      padding: 19px;
+      margin-top: 36px;
+      background: linear-gradient(90deg, #ffffff, #f5f5ff);
+      color: hsl(240, 60%, 55%);
+      font-size: 18px;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+
+    button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.32);
+    }
+
+    button:active {
+      transform: translateY(-2px);
+    }
